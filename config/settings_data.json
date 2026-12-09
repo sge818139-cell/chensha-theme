@@ -63,7 +63,7 @@
               "mode": "banner",
               "cta1": "VIEW ALL PRODUCTS",
               "cta1_url": "shopify://pages/all-products",
-              "cta_align": "right"
+              "cta_align": "right-top"
             }
           }
         },
