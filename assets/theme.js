@@ -129,5 +129,69 @@
         });
       });
     }
+
+    // ===== Hero Carousel =====
+    var carousel = document.querySelector('.hero-carousel');
+    if (carousel) {
+      var track = carousel.querySelector('.hero-track');
+      var slides = track.children;
+      var total = slides.length;
+      var dotsWrap = carousel.querySelector('#heroDots');
+      var arrows = carousel.querySelectorAll('.hero-arrow');
+      var idx = 0, timer = null;
+      var autoplay = carousel.dataset.autoplay === 'true';
+      var interval = parseInt(carousel.dataset.interval, 10) || 5000;
+      var dots = [];
+
+      if (dotsWrap && total > 1) {
+        for (var d = 0; d < total; d++) {
+          (function (n) {
+            var dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'hero-dot' + (n === 0 ? ' is-active' : '');
+            dot.setAttribute('aria-label', 'Go to slide ' + (n + 1));
+            dot.addEventListener('click', function () { goTo(n); restart(); });
+            dotsWrap.appendChild(dot);
+            dots.push(dot);
+          })(d);
+        }
+      }
+
+      function goTo(n) {
+        idx = (n + total) % total;
+        track.style.transform = 'translateX(-' + idx * 100 + '%)';
+        dots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === idx); });
+      }
+      function next() { goTo(idx + 1); }
+      function prev() { goTo(idx - 1); }
+      function start() {
+        if (!autoplay || total < 2) return;
+        stop();
+        timer = setInterval(next, interval);
+      }
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+      function restart() { stop(); start(); }
+
+      arrows.forEach(function (btn, i) {
+        btn.addEventListener('click', function () { (i === 0 ? prev() : next()); restart(); });
+      });
+
+      carousel.addEventListener('mouseenter', stop);
+      carousel.addEventListener('mouseleave', start);
+
+      var touchX = null;
+      carousel.addEventListener('touchstart', function (e) {
+        touchX = e.touches[0].clientX; stop();
+      }, { passive: true });
+      carousel.addEventListener('touchend', function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 50) { (dx < 0 ? next() : prev()); }
+        touchX = null;
+        start();
+      }, { passive: true });
+
+      start();
+    }
   });
 })();

@@ -1,38 +1,127 @@
 {% schema %}
 {
-  "name": "Hero",
+  "name": "Hero Carousel",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Authentic Chinese Cinnabar · Since Ancient Times" },
-    { "type": "text", "id": "title", "label": "Title", "default": "CHENSHA" },
-    { "type": "text", "id": "title_cn", "label": "Chinese title", "default": "陳 砂" },
-    { "type": "textarea", "id": "lead", "label": "Lead text", "default": "For over two millennia, cinnabar has been China's most revered red — worn by emperors, treasured by scholars, and believed to carry protection and vitality. CHENSHA crafts this sacred mineral into everyday amulets for the modern world." },
-    { "type": "text", "id": "cta1", "label": "Primary CTA", "default": "Shop the Collection" },
-    { "type": "url", "id": "cta1_url", "label": "Primary CTA URL" },
-    { "type": "text", "id": "cta2", "label": "Secondary CTA", "default": "Discover Our Story" },
-    { "type": "url", "id": "cta2_url", "label": "Secondary CTA URL" },
-    { "type": "image_picker", "id": "image", "label": "Hero image" }
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay slides", "default": true },
+    { "type": "number", "id": "interval", "label": "Autoplay interval (seconds)", "default": 5, "min": 3, "max": 12 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "select",
+          "id": "mode",
+          "label": "Slide type",
+          "default": "layout",
+          "options": [
+            { "value": "layout", "label": "Text + product layout" },
+            { "value": "banner", "label": "Full-bleed banner image" }
+          ]
+        },
+        { "type": "image_picker", "id": "product_image", "label": "Product image (layout mode)" },
+        { "type": "image_picker", "id": "bg_image", "label": "Banner image (banner mode)" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "title_cn", "label": "Chinese title" },
+        { "type": "textarea", "id": "lead", "label": "Lead text" },
+        { "type": "text", "id": "cta1", "label": "Primary button label" },
+        { "type": "url", "id": "cta1_url", "label": "Primary button URL" },
+        { "type": "text", "id": "cta2", "label": "Secondary button label" },
+        { "type": "url", "id": "cta2_url", "label": "Secondary button URL" },
+        {
+          "type": "select",
+          "id": "cta_align",
+          "label": "Button alignment",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "Bottom left" },
+            { "value": "right", "label": "Bottom right" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Carousel",
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" },
+        { "type": "slide" }
+      ]
+    }
   ]
 }
 {% endschema %}
-<section class="hero">
-  <div class="container hero-inner">
-    <div>
-      <div class="hero-eyebrow">{{ section.settings.eyebrow }}</div>
-      <h1>{{ section.settings.title }}<span class="cn">{{ section.settings.title_cn }}</span></h1>
-      <p class="lead">{{ section.settings.lead }}</p>
-      <div class="btn-row">
-        <a href="{{ section.settings.cta1_url | default: '#' }}" class="btn btn-gold">{{ section.settings.cta1 }}</a>
-        <a href="{{ section.settings.cta2_url | default: '#' }}" class="btn btn-ghost">{{ section.settings.cta2 }}</a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-circle">
-        {% if section.settings.image %}
-          <img class="hero-product" src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.image.alt | default: 'CHENSHA product' }}">
+
+<section class="hero-carousel"
+         data-autoplay="{{ section.settings.autoplay }}"
+         data-interval="{{ section.settings.interval | times: 1000 }}">
+  <div class="hero-track" id="heroTrack">
+    {% for block in section.blocks %}
+      <article class="hero-slide" {{ block.shopify_attributes }}>
+        {% if block.settings.mode == 'banner' %}
+          <div class="hero-banner">
+            {% if block.settings.bg_image %}
+              <img class="hero-banner-img"
+                   src="{{ block.settings.bg_image | image_url: width: 2400 }}"
+                   alt="{{ block.settings.title | default: 'CHENSHA' }}">
+            {% elsif forloop.index0 == 1 %}
+              <img class="hero-banner-img"
+                   src="{{ 'hero-christmas.png' | asset_url }}"
+                   alt="CHENSHA Christmas banner">
+            {% else %}
+              <img class="hero-banner-img"
+                   src="{{ 'hero-collection.png' | asset_url }}"
+                   alt="CHENSHA collection banner">
+            {% endif %}
+
+            {% if block.settings.cta1 != blank or block.settings.cta2 != blank %}
+              <div class="hero-banner-cta hero-banner-cta--{{ block.settings.cta_align | default: 'left' }}">
+                <div class="btn-row">
+                  {% if block.settings.cta1 != blank %}
+                    <a href="{{ block.settings.cta1_url | default: '#' }}" class="btn btn-gold">{{ block.settings.cta1 }}</a>
+                  {% endif %}
+                  {% if block.settings.cta2 != blank %}
+                    <a href="{{ block.settings.cta2_url | default: '#' }}" class="btn btn-ghost">{{ block.settings.cta2 }}</a>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+          </div>
         {% else %}
-          <img class="hero-product" src="{{ 'p06.jpg' | asset_url }}" alt="CHENSHA cinnabar bracelet">
+          <div class="hero">
+            <div class="container hero-inner">
+              <div>
+                <div class="hero-eyebrow">{{ block.settings.eyebrow }}</div>
+                <h1>{{ block.settings.title }}<span class="cn">{{ block.settings.title_cn }}</span></h1>
+                <p class="lead">{{ block.settings.lead }}</p>
+                <div class="btn-row">
+                  <a href="{{ block.settings.cta1_url | default: '#' }}" class="btn btn-gold">{{ block.settings.cta1 }}</a>
+                  <a href="{{ block.settings.cta2_url | default: '#' }}" class="btn btn-ghost">{{ block.settings.cta2 }}</a>
+                </div>
+              </div>
+              <div class="hero-visual">
+                <div class="hero-circle">
+                  {% if block.settings.product_image %}
+                    <img class="hero-product" src="{{ block.settings.product_image | image_url: width: 900 }}" alt="CHENSHA product">
+                  {% else %}
+                    <img class="hero-product" src="{{ 'p06.jpg' | asset_url }}" alt="CHENSHA cinnabar bracelet">
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
         {% endif %}
-      </div>
-    </div>
+      </article>
+    {% endfor %}
   </div>
+
+  {% if section.blocks.size > 1 %}
+    <button class="hero-arrow hero-arrow--prev" type="button" aria-label="Previous slide">&#8249;</button>
+    <button class="hero-arrow hero-arrow--next" type="button" aria-label="Next slide">&#8250;</button>
+    <div class="hero-dots" id="heroDots"></div>
+  {% endif %}
 </section>

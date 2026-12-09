@@ -28,15 +28,46 @@
       "hero": {
         "type": "hero",
         "settings": {
-          "eyebrow": "Authentic Chinese Cinnabar · Since Ancient Times",
-          "title": "CHENSHA",
-          "title_cn": "陳 砂",
-          "lead": "For over two millennia, cinnabar has been China's most revered red — worn by emperors, treasured by scholars, and believed to carry protection and vitality. CHENSHA crafts this sacred mineral into everyday amulets for the modern world.",
-          "cta1": "All PRODUCTS",
-          "cta1_url": "shopify://pages/all-products",
-          "cta2": "Discover Our Story",
-          "cta2_url": "shopify://pages/our-story"
-        }
+          "autoplay": true,
+          "interval": 5
+        },
+        "blocks": {
+          "slide-1": {
+            "type": "slide",
+            "settings": {
+              "mode": "layout",
+              "eyebrow": "Authentic Chinese Cinnabar · Since Ancient Times",
+              "title": "CHENSHA",
+              "title_cn": "陳 砂",
+              "lead": "For over two millennia, cinnabar has been China's most revered red — worn by emperors, treasured by scholars, and believed to carry protection and vitality. CHENSHA crafts this sacred mineral into everyday amulets for the modern world.",
+              "cta1": "All PRODUCTS",
+              "cta1_url": "shopify://pages/all-products",
+              "cta2": "Discover Our Story",
+              "cta2_url": "shopify://pages/our-story"
+            }
+          },
+          "slide-2": {
+            "type": "slide",
+            "settings": {
+              "mode": "banner",
+              "cta1": "SHOP THE GIFT",
+              "cta1_url": "shopify://pages/all-products",
+              "cta2": "DISCOVER THE COLLECTION",
+              "cta2_url": "shopify://pages/all-products",
+              "cta_align": "left"
+            }
+          },
+          "slide-3": {
+            "type": "slide",
+            "settings": {
+              "mode": "banner",
+              "cta1": "VIEW ALL PRODUCTS",
+              "cta1_url": "shopify://pages/all-products",
+              "cta_align": "right"
+            }
+          }
+        },
+        "block_order": ["slide-1", "slide-2", "slide-3"]
       },
       "trust-bar": {
         "type": "trust-bar",
