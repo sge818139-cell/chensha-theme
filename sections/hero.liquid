@@ -22,6 +22,7 @@
         },
         { "type": "image_picker", "id": "product_image", "label": "Product image (layout mode)" },
         { "type": "image_picker", "id": "bg_image", "label": "Banner image (banner mode)" },
+        { "type": "image_picker", "id": "bg_image_mobile", "label": "Mobile banner image (optional, portrait)" },
         { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
         { "type": "text", "id": "title", "label": "Title" },
         { "type": "text", "id": "title_cn", "label": "Chinese title" },
@@ -65,19 +66,25 @@
       <article class="hero-slide" {{ block.shopify_attributes }}>
         {% if block.settings.mode == 'banner' %}
           <div class="hero-banner">
-            {% if block.settings.bg_image %}
-              <img class="hero-banner-img"
-                   src="{{ block.settings.bg_image | image_url: width: 2400 }}"
-                   alt="{{ block.settings.title | default: 'CHENSHA' }}">
+            {% if block.settings.bg_image_mobile %}
+              {% assign mob_src = block.settings.bg_image_mobile | image_url: width: 1080 %}
             {% elsif forloop.index0 == 1 %}
-              <img class="hero-banner-img"
-                   src="{{ 'hero-christmas.png' | asset_url }}"
-                   alt="CHENSHA Christmas banner">
+              {% assign mob_src = 'hero-christmas-mobile.png' | asset_url %}
             {% else %}
-              <img class="hero-banner-img"
-                   src="{{ 'hero-collection.png' | asset_url }}"
-                   alt="CHENSHA collection banner">
+              {% assign mob_src = 'hero-collection-mobile.png' | asset_url %}
             {% endif %}
+            {% if block.settings.bg_image %}
+              {% assign desk_src = block.settings.bg_image | image_url: width: 2400 %}
+            {% elsif forloop.index0 == 1 %}
+              {% assign desk_src = 'hero-christmas.png' | asset_url %}
+            {% else %}
+              {% assign desk_src = 'hero-collection.png' | asset_url %}
+            {% endif %}
+            <picture class="hero-banner-picture">
+              <source media="(max-width: 900px)" srcset="{{ mob_src }}">
+              <img class="hero-banner-img" src="{{ desk_src }}"
+                   alt="{{ block.settings.title | default: 'CHENSHA' }}">
+            </picture>
 
             {% if block.settings.cta1 != blank or block.settings.cta2 != blank %}
               <div class="hero-banner-cta hero-banner-cta--{{ block.settings.cta_align | default: 'left' }}">

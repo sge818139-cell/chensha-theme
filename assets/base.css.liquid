@@ -517,6 +517,7 @@ a.explore-card{display:block;text-decoration:none;color:inherit}
 
 /* Full-bleed banner slide */
 .hero-banner{position:absolute;inset:0;overflow:hidden;min-height:0}
+.hero-banner-picture{position:absolute;inset:0;display:block}
 .hero-banner-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hero-banner-cta{position:absolute;bottom:7%;z-index:2}
 .hero-banner-cta--left{left:0;padding-left:clamp(32px,8vw,150px)}
@@ -540,9 +541,11 @@ a.explore-card{display:block;text-decoration:none;color:inherit}
 .hero-dot.is-active{background:var(--gold-light);width:22px;border-radius:4px}
 
 @media(max-width:900px){
-  .hero-carousel{height:auto;min-height:520px}
+  .hero-carousel{height:auto;min-height:0}
+  .hero-track{height:auto}
+  .hero-slide{height:auto}
   .hero{height:auto;min-height:520px}
-  .hero-banner{min-height:520px}
+  .hero-banner{position:relative;inset:auto;width:100%;aspect-ratio:3/4;min-height:0}
   .hero-banner-img{position:absolute;inset:0;height:100%;object-fit:cover}
   .hero-inner{width:100%;max-width:100%;min-width:0}
   .hero-inner>div{width:100%;max-width:100%;min-width:0}
@@ -550,5 +553,7 @@ a.explore-card{display:block;text-decoration:none;color:inherit}
   .hero-circle{width:min(320px,80vw);height:auto;aspect-ratio:1}
   .hero p.lead{width:100%;max-width:100%;overflow-wrap:break-word}
   .hero-arrow{display:none}
-  .hero-banner-cta{bottom:5%}
+  .hero-banner-cta{bottom:6%}
+  .hero-banner-cta--left{left:0;right:0;justify-content:center;padding:0}
+  .hero-banner-cta--right-top{top:auto;bottom:7%;left:0;right:0;display:flex;justify-content:center;padding:0}
 }
